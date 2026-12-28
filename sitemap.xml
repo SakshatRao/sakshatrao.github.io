@@ -6,7 +6,7 @@
 
   <url>
     <loc>https://sakshatrao.github.io/</loc>
-    <lastmod>2026-06-10</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.00</priority>
     <image:image>
@@ -86,6 +86,11 @@
     </image:image>
     <image:image>
       <image:loc>https://sakshatrao.github.io/Images/About/football3.webp</image:loc>
+      <image:title>Football goalkeeper gallery photo</image:title>
+      <image:caption>Additional sports gallery image of Sakshat Rao playing football.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sakshatrao.github.io/Images/About/football4.webp</image:loc>
       <image:title>Football goalkeeper gallery photo</image:title>
       <image:caption>Additional sports gallery image of Sakshat Rao playing football.</image:caption>
     </image:image>
@@ -212,11 +217,18 @@
       <video:player_loc allow_embed="yes">https://www.youtube.com/embed/iqj7ehWn5jQ</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/brHAFlcAPL8/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Beparvaah</video:title>
+      <video:description>Original music video featuring Sakshat Rao as lyricist, composer, music producer and backing vocalist.</video:description>
+      <video:player_loc allow_embed="yes">https://www.youtube.com/embed/brHAFlcAPL8</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 
   <url>
     <loc>https://sakshatrao.github.io/experience.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.70</priority>
     <image:image>
@@ -243,14 +255,14 @@
 
   <url>
     <loc>https://sakshatrao.github.io/skills.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.70</priority>
   </url>
 
   <url>
     <loc>https://sakshatrao.github.io/achievements.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -309,11 +321,6 @@
       <image:caption>Sakshat Rao placed in the IET Present Around The World local network round.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://sakshatrao.github.io/Images/Achievements/iet_patw.webp</image:loc>
-      <image:title>IET PATW presentation</image:title>
-      <image:caption>Sakshat Rao presenting on the future of AI in healthcare.</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://sakshatrao.github.io/Images/Achievements/iet_nitk.webp</image:loc>
       <image:title>IET NITK Present Around The Net 2021</image:title>
       <image:caption>Sakshat Rao placed second at IET NITK Present Around The Net 2021.</image:caption>
@@ -369,14 +376,9 @@
 
   <url>
     <loc>https://sakshatrao.github.io/projects.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://sakshatrao.github.io/Images/Contacts/kaggle_logo.webp</image:loc>
-      <image:title>Kaggle data analysis projects</image:title>
-      <image:caption>Sakshat Rao's Kaggle notebooks and data analysis work.</image:caption>
-    </image:image>
     <video:video>
       <video:thumbnail_loc>https://img.youtube.com/vi/t0MK1a7VLh0/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Smart Hospital - Patient Health Monitoring IoT System demo</video:title>
