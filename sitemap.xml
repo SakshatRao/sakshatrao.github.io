@@ -125,7 +125,7 @@
       <image:caption>Additional dance section image of Sakshat Rao performing at a company event.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://sakshatrao.github.io/Images/About/dance3.webp</image:loc>
+      <image:loc>https://sakshatrao.github.io/Images/About/dance5.webp</image:loc>
       <image:title>Dance gallery photo</image:title>
       <image:caption>Additional dance section image of Sakshat Rao in a group dance performance.</image:caption>
     </image:image>
@@ -412,13 +412,6 @@
       <video:player_loc allow_embed="yes">https://www.youtube.com/embed/bUZdlgTj4HI</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
-  </url>
-
-  <url>
-    <loc>https://sakshatrao.github.io/analysis.html</loc>
-    <lastmod>2026-06-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.60</priority>
   </url>
 
 </urlset>

@@ -1,6 +1,6 @@
 # Sakshat Rao
 
-**Verification Engineer @ NVIDIA | NITK Surathkal Alumnus**
+**Senior Verification Engineer @ NVIDIA | NITK Surathkal Alumnus**
 
 [![Website](https://img.shields.io/badge/Portfolio-sakshatrao.github.io-blue?style=flat-square&logo=github)](https://sakshatrao.github.io)
 

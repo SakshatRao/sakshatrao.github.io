@@ -106,7 +106,8 @@
 }
 
 /* Small Desktop and up */
-@media screen and (min-width:1200px) {
+@media screen and (min-width: 1200px),
+       screen and (min-width: 600px) and (max-width: 1199px) and (min-height: 500px){
     .scroll_button {
         display: none;
     }

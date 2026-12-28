@@ -21,12 +21,12 @@
     background: var(--glass-bg);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(99, 102, 241, 0.2);
-    border-radius: 12px;
+    border-radius: 4px;
     box-shadow: 0 4px 15px rgba(99, 102, 241, 0.1);
     color: var(--textColor);
-    margin: 8px auto;
+    margin: 5px auto;
     width: 100%;
-    min-height: 60px;
+    min-height: 46px;
     position: relative;
     overflow: hidden;
     cursor: pointer;
@@ -52,6 +52,39 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(99, 102, 241, 0.2);
     border-color: rgba(99, 102, 241, 0.3);
+}
+
+@media screen and (max-width: 599px) {
+    .achievement_box {
+        display: flex;
+        align-items: center;
+        min-height: 50px;
+        background: rgba(48, 48, 78, 0.82);
+        backdrop-filter: blur(15px);
+        border: 1px solid var(--glass-border);
+        box-shadow:
+            0 4px 20px rgba(0, 0, 0, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .achievement_box:hover {
+        transform: translateY(-3px);
+        border-color: rgba(99, 102, 241, 0.4);
+        box-shadow:
+            0 15px 40px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(99, 102, 241, 0.3),
+            0 0 30px rgba(6, 182, 212, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .achievement_text {
+        width: 100%;
+        padding: 4px 0;
+    }
+
+    .achievement_name {
+        margin: 4px 0;
+    }
 }
 
 .achievement_box:focus-visible {
@@ -80,7 +113,7 @@
     justify-content: center;
     position: relative;
     z-index: 2;
-    padding: 8px 0;
+    padding: 1px 0;
 }
 
 .achievement_title {
@@ -111,10 +144,20 @@
     display: none;
 }
 
+.achievement_desc {
+    display: none;
+}
+
+@media screen and (min-width: 600px) {
+    .achievement_name .mobile_br {
+        display: none;
+    }
+}
+
 .achievement_name {
     padding: 0 5px;
-    margin: 10px 0;
-    font-size: calc(1.5rem * var(--fontFactor_Mobile) * 0.8) !important;
+    margin: 2px 0;
+    font-size: calc(1.5rem * var(--fontFactor_Mobile) * 0.72) !important;
 }
 
 .achievement_title {
@@ -205,7 +248,7 @@
     }
 
     .achievement_name {
-        font-size: calc(1.5rem * var(--fontFactor_SmallMobile) * 0.8) !important;
+        font-size: calc(1.5rem * var(--fontFactor_SmallMobile) * 0.72) !important;
     }
 
     .achievement_button p {
@@ -215,1003 +258,6 @@
 
     .achievement_title {
         font-size: calc(1.25rem * var(--fontFactor_SmallMobile) * 0.8) !important;
-    }
-}
-
-/* Rotated Tablet */
-@media screen and (min-width: 600px) and (max-width: 1199px) and (min-height: 500px) and (max-height: 899px) {
-    .achievements_boxes {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        width: 100%;
-    }
-
-    .achievement_box {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        height: 60px;
-        background: var(--glass-bg);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(99, 102, 241, 0.3);
-        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.1);
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        margin: 0;
-    }
-
-    /* Alternating ribbon positioning - target link wrapper */
-    .achievement_box:nth-of-type(1),
-    .achievement_box:nth-of-type(3) {
-        width: 70%;
-        margin-left: 0;
-        align-self: flex-start;
-    }
-    
-    .achievement_box:nth-of-type(2),
-    .achievement_box:nth-of-type(4) {
-        width: 70%;
-        margin-left: auto;
-        align-self: flex-end;
-    }
-
-    .achievement_box:nth-of-type(1),
-    .achievement_box:nth-of-type(3) {
-        clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
-    }
-    
-    .achievement_box:nth-of-type(2),
-    .achievement_box:nth-of-type(4) {
-        clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
-    }
-
-    .achievement_box::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -50%;
-        width: 50%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.2), transparent);
-        z-index: 1;
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    .achievement_box:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
-        border-color: rgba(99, 102, 241, 0.5);
-    }
-
-    /* Left-to-right glean for boxes 2 & 4 */
-    .achievement_box:nth-of-type(2):hover::before,
-    .achievement_box:nth-of-type(4):hover::before {
-        animation: gleanSweepLTR 0.8s ease-out forwards;
-    }
-
-    /* Right-to-left glean for boxes 1 & 3 */
-    .achievement_box:nth-of-type(1):hover::before,
-    .achievement_box:nth-of-type(3):hover::before {
-        animation: gleanSweepRTL 0.8s ease-out forwards;
-    }
-
-    @keyframes gleanSweepLTR {
-        0% {
-            left: -50%;
-            opacity: 1;
-        }
-        20% {
-            opacity: 1;
-        }
-        80% {
-            opacity: 1;
-        }
-        100% {
-            left: 100%;
-            opacity: 0;
-        }
-    }
-
-    @keyframes gleanSweepRTL {
-        0% {
-            left: 100%;
-            opacity: 1;
-        }
-        20% {
-            opacity: 1;
-        }
-        80% {
-            opacity: 1;
-        }
-        100% {
-            left: -50%;
-            opacity: 0;
-        }
-    }
-
-    .achievement_image {
-        display: none;
-    }
-
-    .achievement_cta {
-        display: none;
-    }
-
-    .achievement_text {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        position: relative;
-    }
-
-    /* Left-aligned tags (boxes 1 & 3) */
-    .achievement_box:nth-of-type(1) .achievement_title,
-    .achievement_box:nth-of-type(3) .achievement_title {
-        width: 20%;
-        background: linear-gradient(135deg, var(--primary), var(--primary-light));
-        color: var(--text-primary);
-        text-align: center;
-        padding: 0 15px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.1rem * var(--fontFactor_RotTablet)) !important;
-        font-weight: 600;
-        order: 1;
-        position: relative;
-        z-index: 2;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        border-radius: 0 8px 8px 0;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 
-                    0 2px 8px rgba(99, 102, 241, 0.3);
-    }
-
-    .achievement_box:nth-of-type(1) .achievement_name,
-    .achievement_box:nth-of-type(3) .achievement_name {
-        width: 80%;
-        text-align: center;
-        padding: 0 20px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.4rem * var(--fontFactor_RotTablet) * 0.8) !important;
-        background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 600;
-        order: 2;
-        position: relative;
-        z-index: 2;
-    }
-
-    /* Right-aligned tags (boxes 2 & 4) */
-    .achievement_box:nth-of-type(2) .achievement_title,
-    .achievement_box:nth-of-type(4) .achievement_title {
-        width: 20%;
-        background: linear-gradient(135deg, var(--primary), var(--primary-light));
-        color: var(--text-primary);
-        text-align: center;
-        padding: 0 15px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.1rem * var(--fontFactor_RotTablet)) !important;
-        font-weight: 600;
-        order: 2;
-        position: relative;
-        z-index: 2;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        border-radius: 8px 0 0 8px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 
-                    0 2px 8px rgba(99, 102, 241, 0.3);
-    }
-
-    .achievement_box:nth-of-type(2) .achievement_name,
-    .achievement_box:nth-of-type(4) .achievement_name {
-        width: 80%;
-        text-align: center;
-        padding: 0 20px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.4rem * var(--fontFactor_RotTablet) * 0.8) !important;
-        background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 600;
-        order: 1;
-        position: relative;
-        z-index: 2;
-    }
-
-    /* Hover effects for tags */
-    .achievement_box:hover .achievement_title {
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(6, 182, 212, 0.8));
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 
-                    0 4px 12px rgba(99, 102, 241, 0.5);
-        transition: all 0.3s ease;
-    }
-
-    /* No hover color change for achievement name - keep original colors */
-
-    .achievement_button {
-        display: none;
-    }
-
-    .achievement_buttons {
-        display: none;
-    }
-
-    .achievement_button2 {
-        display: none;
-    }
-
-    .achievements_info h3 {
-        font-size: calc(1.75rem * var(--fontFactor_RotTablet));
-    }
-}
-
-/* Tablet */
-@media screen and (min-width: 600px) and (max-width: 1199px) and (min-height: 900px) {
-    .achievements_boxes {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        width: 100%;
-    }
-
-    .achievement_box {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        height: 70px;
-        background: var(--glass-bg);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(99, 102, 241, 0.3);
-        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.1);
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        margin: 0;
-    }
-
-    /* Alternating ribbon positioning - target link wrapper */
-    .achievement_box:nth-of-type(1),
-    .achievement_box:nth-of-type(3) {
-        width: 70%;
-        margin-left: 0;
-        align-self: flex-start;
-    }
-    
-    .achievement_box:nth-of-type(2),
-    .achievement_box:nth-of-type(4) {
-        width: 70%;
-        margin-left: auto;
-        align-self: flex-end;
-    }
-
-    .achievement_box:nth-of-type(1),
-    .achievement_box:nth-of-type(3) {
-        clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
-    }
-    
-    .achievement_box:nth-of-type(2),
-    .achievement_box:nth-of-type(4) {
-        clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
-    }
-
-    .achievement_box::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -50%;
-        width: 50%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.2), transparent);
-        z-index: 1;
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    .achievement_box:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
-        border-color: rgba(99, 102, 241, 0.5);
-    }
-
-    /* Left-to-right glean for boxes 2 & 4 */
-    .achievement_box:nth-of-type(2):hover::before,
-    .achievement_box:nth-of-type(4):hover::before {
-        animation: gleanSweepLTR 0.8s ease-out forwards;
-    }
-
-    /* Right-to-left glean for boxes 1 & 3 */
-    .achievement_box:nth-of-type(1):hover::before,
-    .achievement_box:nth-of-type(3):hover::before {
-        animation: gleanSweepRTL 0.8s ease-out forwards;
-    }
-
-    @keyframes gleanSweepLTR {
-        0% {
-            left: -50%;
-            opacity: 1;
-        }
-        20% {
-            opacity: 1;
-        }
-        80% {
-            opacity: 1;
-        }
-        100% {
-            left: 100%;
-            opacity: 0;
-        }
-    }
-
-    @keyframes gleanSweepRTL {
-        0% {
-            left: 100%;
-            opacity: 1;
-        }
-        20% {
-            opacity: 1;
-        }
-        80% {
-            opacity: 1;
-        }
-        100% {
-            left: -50%;
-            opacity: 0;
-        }
-    }
-
-    .achievement_image {
-        display: none;
-    }
-
-    .achievement_cta {
-        display: none;
-    }
-
-    .achievement_text {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        position: relative;
-    }
-
-    /* Left-aligned tags (boxes 1 & 3) */
-    .achievement_box:nth-of-type(1) .achievement_title,
-    .achievement_box:nth-of-type(3) .achievement_title {
-        width: 20%;
-        background: linear-gradient(135deg, var(--primary), var(--primary-light));
-        color: var(--text-primary);
-        text-align: center;
-        padding: 0 18px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.2rem * var(--fontFactor_Tablet)) !important;
-        font-weight: 600;
-        order: 1;
-        position: relative;
-        z-index: 2;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        border-radius: 0 10px 10px 0;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 
-                    0 3px 10px rgba(99, 102, 241, 0.3);
-    }
-
-    .achievement_box:nth-of-type(1) .achievement_name,
-    .achievement_box:nth-of-type(3) .achievement_name {
-        width: 80%;
-        text-align: center;
-        padding: 0 25px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.5rem * var(--fontFactor_Tablet) * 0.75) !important;
-        background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 600;
-        order: 2;
-        position: relative;
-        z-index: 2;
-    }
-
-    /* Right-aligned tags (boxes 2 & 4) */
-    .achievement_box:nth-of-type(2) .achievement_title,
-    .achievement_box:nth-of-type(4) .achievement_title {
-        width: 20%;
-        background: linear-gradient(135deg, var(--primary), var(--primary-light));
-        color: var(--text-primary);
-        text-align: center;
-        padding: 0 18px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.2rem * var(--fontFactor_Tablet)) !important;
-        font-weight: 600;
-        order: 2;
-        position: relative;
-        z-index: 2;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        border-radius: 10px 0 0 10px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 
-                    0 3px 10px rgba(99, 102, 241, 0.3);
-    }
-
-    .achievement_box:nth-of-type(2) .achievement_name,
-    .achievement_box:nth-of-type(4) .achievement_name {
-        width: 80%;
-        text-align: center;
-        padding: 0 25px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.5rem * var(--fontFactor_Tablet) * 0.75) !important;
-        background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 600;
-        order: 1;
-        position: relative;
-        z-index: 2;
-    }
-
-    /* Hover effects for tags */
-    .achievement_box:hover .achievement_title {
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(6, 182, 212, 0.8));
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 
-                    0 4px 12px rgba(99, 102, 241, 0.5);
-        transition: all 0.3s ease;
-    }
-
-    /* No hover color change for achievement name - keep original colors */
-
-    .achievement_button {
-        display: none;
-    }
-
-    .achievement_buttons {
-        display: none;
-    }
-
-    .achievement_button2 {
-        display: none;
-    }
-
-    .achievements_info h3 {
-        font-size: calc(1.75rem * var(--fontFactor_Tablet));
-    }
-}
-
-/* Small Desktop */
-@media screen and (min-width:1200px) and (max-width:1899px) {
-    #achievements .page_content .page_title h1 {
-        margin: 0;
-        padding: 0 0 10px 0;
-    }
-
-    .achievements_boxes {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        width: 100%;
-    }
-
-    .achievement_box {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        height: 80px;
-        background: var(--glass-bg);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(99, 102, 241, 0.3);
-        box-shadow: 0 6px 25px rgba(99, 102, 241, 0.1);
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        margin: 0;
-    }
-
-    .achievement_box::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -50%;
-        width: 50%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.2), transparent);
-        z-index: 1;
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    /* Alternating ribbon positioning - target link wrapper */
-    .achievement_box:nth-of-type(1),
-    .achievement_box:nth-of-type(3) {
-        width: 70%;
-        margin-left: 0;
-        align-self: flex-start;
-    }
-    
-    .achievement_box:nth-of-type(2),
-    .achievement_box:nth-of-type(4) {
-        width: 70%;
-        margin-left: auto;
-        align-self: flex-end;
-    }
-
-    .achievement_box:nth-of-type(1),
-    .achievement_box:nth-of-type(3) {
-        clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
-    }
-    
-    .achievement_box:nth-of-type(2),
-    .achievement_box:nth-of-type(4) {
-        clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
-    }
-
-    .achievement_box:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
-        border-color: rgba(99, 102, 241, 0.5);
-    }
-
-    /* Left-to-right glean for boxes 2 & 4 */
-    .achievement_box:nth-of-type(2):hover::before,
-    .achievement_box:nth-of-type(4):hover::before {
-        animation: gleanSweepLTR 0.8s ease-out forwards;
-    }
-
-    /* Right-to-left glean for boxes 1 & 3 */
-    .achievement_box:nth-of-type(1):hover::before,
-    .achievement_box:nth-of-type(3):hover::before {
-        animation: gleanSweepRTL 0.8s ease-out forwards;
-    }
-
-    @keyframes gleanSweepLTR {
-        0% {
-            left: -50%;
-            opacity: 1;
-        }
-        20% {
-            opacity: 1;
-        }
-        80% {
-            opacity: 1;
-        }
-        100% {
-            left: 100%;
-            opacity: 0;
-        }
-    }
-
-    @keyframes gleanSweepRTL {
-        0% {
-            left: 100%;
-            opacity: 1;
-        }
-        20% {
-            opacity: 1;
-        }
-        80% {
-            opacity: 1;
-        }
-        100% {
-            left: -50%;
-            opacity: 0;
-        }
-    }
-
-    .achievement_image {
-        display: none;
-    }
-
-    .achievement_text {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        position: relative;
-    }
-
-    /* Left-aligned tags (boxes 1 & 3) */
-    .achievement_box:nth-of-type(1) .achievement_title,
-    .achievement_box:nth-of-type(3) .achievement_title {
-        width: 20%;
-        background: linear-gradient(135deg, var(--primary), var(--primary-light));
-        color: var(--text-primary);
-        text-align: center;
-        padding: 0 20px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.25rem * var(--fontFactor_SmallDesktop) * 1.1) !important;
-        font-weight: 600;
-        order: 1;
-        position: relative;
-        z-index: 2;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        border-radius: 0 12px 12px 0;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 
-                    0 4px 12px rgba(99, 102, 241, 0.3);
-    }
-
-    .achievement_box:nth-of-type(1) .achievement_name,
-    .achievement_box:nth-of-type(3) .achievement_name {
-        width: 80%;
-        text-align: center;
-        padding: 0 30px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.5rem * var(--fontFactor_SmallDesktop) * 0.95) !important;
-        background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 600;
-        order: 2;
-        position: relative;
-        z-index: 2;
-    }
-
-    /* Right-aligned tags (boxes 2 & 4) */
-    .achievement_box:nth-of-type(2) .achievement_title,
-    .achievement_box:nth-of-type(4) .achievement_title {
-        width: 20%;
-        background: linear-gradient(135deg, var(--primary), var(--primary-light));
-        color: var(--text-primary);
-        text-align: center;
-        padding: 0 20px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.25rem * var(--fontFactor_SmallDesktop) * 1.1) !important;
-        font-weight: 600;
-        order: 2;
-        position: relative;
-        z-index: 2;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        border-radius: 12px 0 0 12px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 
-                    0 4px 12px rgba(99, 102, 241, 0.3);
-    }
-
-    .achievement_box:nth-of-type(2) .achievement_name,
-    .achievement_box:nth-of-type(4) .achievement_name {
-        width: 80%;
-        text-align: center;
-        padding: 0 30px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.5rem * var(--fontFactor_SmallDesktop) * 0.95) !important;
-        background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 600;
-        order: 1;
-        position: relative;
-        z-index: 2;
-    }
-
-    /* Hover effects for tags */
-    .achievement_box:hover .achievement_title {
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(6, 182, 212, 0.8));
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 
-                    0 4px 12px rgba(99, 102, 241, 0.5);
-        transition: all 0.3s ease;
-    }
-
-    /* No hover color change for achievement name - keep original colors */
-
-    .achievement_button {
-        display: none;
-    }
-
-    .achievement_buttons {
-        display: none;
-    }
-
-    .achievement_button2 {
-        display: none;
-    }
-
-    .achievements_info h3 {
-        font-size: calc(1.75rem * var(--fontFactor_SmallDesktop));
-    }
-}
-
-/* Desktop */
-@media screen and (min-width:1900px) {
-    .achievements_info h3 {
-        padding: 0 0 10px 0;
-    }
-
-    .achievements_boxes {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        width: 100%;
-    }
-
-    .achievement_box {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        height: 90px;
-        background: var(--glass-bg);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(99, 102, 241, 0.3);
-        box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        margin: 0;
-    }
-
-    .achievement_box::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -50%;
-        width: 50%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.2), transparent);
-        z-index: 1;
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    /* Alternating ribbon positioning - target link wrapper */
-    .achievement_box:nth-of-type(1),
-    .achievement_box:nth-of-type(3) {
-        width: 70%;
-        margin-left: 0;
-        align-self: flex-start;
-    }
-    
-    .achievement_box:nth-of-type(2),
-    .achievement_box:nth-of-type(4) {
-        width: 70%;
-        margin-left: auto;
-        align-self: flex-end;
-    }
-
-    .achievement_box:nth-of-type(1),
-    .achievement_box:nth-of-type(3) {
-        clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
-    }
-    
-    .achievement_box:nth-of-type(2),
-    .achievement_box:nth-of-type(4) {
-        clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
-    }
-
-    .achievement_box:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 35px rgba(99, 102, 241, 0.3);
-        border-color: rgba(99, 102, 241, 0.5);
-    }
-
-    /* Left-to-right glean for boxes 2 & 4 */
-    .achievement_box:nth-of-type(2):hover::before,
-    .achievement_box:nth-of-type(4):hover::before {
-        animation: gleanSweepLTR 0.8s ease-out forwards;
-    }
-
-    /* Right-to-left glean for boxes 1 & 3 */
-    .achievement_box:nth-of-type(1):hover::before,
-    .achievement_box:nth-of-type(3):hover::before {
-        animation: gleanSweepRTL 0.8s ease-out forwards;
-    }
-
-    @keyframes gleanSweepLTR {
-        0% {
-            left: -50%;
-            opacity: 1;
-        }
-        20% {
-            opacity: 1;
-        }
-        80% {
-            opacity: 1;
-        }
-        100% {
-            left: 100%;
-            opacity: 0;
-        }
-    }
-
-    @keyframes gleanSweepRTL {
-        0% {
-            left: 100%;
-            opacity: 1;
-        }
-        20% {
-            opacity: 1;
-        }
-        80% {
-            opacity: 1;
-        }
-        100% {
-            left: -50%;
-            opacity: 0;
-        }
-    }
-
-    .achievement_image {
-        display: none;
-    }
-
-    .achievement_text {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        position: relative;
-    }
-
-    /* Left-aligned tags (boxes 1 & 3) */
-    .achievement_box:nth-of-type(1) .achievement_title,
-    .achievement_box:nth-of-type(3) .achievement_title {
-        width: 20%;
-        background: linear-gradient(135deg, var(--primary), var(--primary-light));
-        color: var(--text-primary);
-        text-align: center;
-        padding: 0 25px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.25rem * var(--fontFactor_Desktop) * 1.15) !important;
-        font-weight: 600;
-        order: 1;
-        position: relative;
-        z-index: 2;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        border-radius: 0 15px 15px 0;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 
-                    0 5px 15px rgba(99, 102, 241, 0.3);
-    }
-
-    .achievement_box:nth-of-type(1) .achievement_name,
-    .achievement_box:nth-of-type(3) .achievement_name {
-        width: 80%;
-        text-align: center;
-        padding: 0 35px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.5rem * var(--fontFactor_Desktop)) !important;
-        background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 600;
-        order: 2;
-        position: relative;
-        z-index: 2;
-    }
-
-    /* Right-aligned tags (boxes 2 & 4) */
-    .achievement_box:nth-of-type(2) .achievement_title,
-    .achievement_box:nth-of-type(4) .achievement_title {
-        width: 20%;
-        background: linear-gradient(135deg, var(--primary), var(--primary-light));
-        color: var(--text-primary);
-        text-align: center;
-        padding: 0 25px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.25rem * var(--fontFactor_Desktop) * 1.15) !important;
-        font-weight: 600;
-        order: 2;
-        position: relative;
-        z-index: 2;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        border-radius: 15px 0 0 15px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 
-                    0 5px 15px rgba(99, 102, 241, 0.3);
-    }
-
-    .achievement_box:nth-of-type(2) .achievement_name,
-    .achievement_box:nth-of-type(4) .achievement_name {
-        width: 80%;
-        text-align: center;
-        padding: 0 35px;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(1.5rem * var(--fontFactor_Desktop)) !important;
-        background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 600;
-        order: 1;
-        position: relative;
-        z-index: 2;
-    }
-
-    /* Hover effects for tags */
-    .achievement_box:hover .achievement_title {
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(6, 182, 212, 0.8));
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 
-                    0 4px 12px rgba(99, 102, 241, 0.5);
-        transition: all 0.3s ease;
-    }
-
-    /* No hover color change for achievement name - keep original colors */
-
-    .achievement_button {
-        display: none;
-    }
-
-    .achievement_buttons {
-        display: none;
-    }
-
-    .achievement_button2 {
-        display: none;
-    }
-
-    .achievements_info h3 {
-        font-size: calc(1.75rem * var(--fontFactor_Desktop));
     }
 }
 
@@ -1250,8 +296,9 @@
     }
 }
 
-/* Desktop-only: make the result ribbon originate from the content edge. */
-@media screen and (min-width: 1200px) {
+/* Desktop: stacked, centered strips with the result tag on the left */
+@media screen and (min-width: 1200px),
+       screen and (min-width: 600px) and (max-width: 1199px) and (min-height: 500px){
     .profiles .work_profile #achievements_content {
         width: 100%;
         max-width: none;
@@ -1263,12 +310,25 @@
         max-width: none;
     }
 
+    .achievements_boxes {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: clamp(700px, 60%, 980px);
+        margin: 0 auto;
+    }
+
     .achievement_box {
+        display: flex;
+        width: 100%;
+        min-height: 56px;
+        margin: 0;
+        border-radius: 4px;
+        border: 1px solid rgba(129, 140, 248, 0.22);
         background:
             linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 58%, rgba(99, 102, 241, 0.025)),
             linear-gradient(90deg, rgba(129, 140, 248, 0.07), transparent 28%, transparent 72%, rgba(6, 182, 212, 0.055)),
             var(--glass-bg);
-        border-color: rgba(129, 140, 248, 0.22);
         box-shadow:
             0 12px 30px rgba(0, 0, 0, 0.17),
             inset 0 1px 0 rgba(255, 255, 255, 0.075),
@@ -1276,6 +336,8 @@
     }
 
     .achievement_box:hover {
+        transform: translateY(-2px);
+        border-color: rgba(129, 140, 248, 0.4);
         box-shadow:
             0 14px 34px rgba(0, 0, 0, 0.22),
             0 0 24px rgba(99, 102, 241, 0.12),
@@ -1284,51 +346,85 @@
     }
 
     .achievement_box::before {
+        left: -50%;
+        width: 50%;
         background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), rgba(34, 211, 238, 0.12), transparent);
     }
 
-    .achievement_box:nth-of-type(1),
-    .achievement_box:nth-of-type(3) {
-        border-radius: 0 8px 8px 0;
+    .achievement_box:hover::before {
+        animation: desktopGleanSweep 0.8s ease-out forwards;
     }
 
-    .achievement_box:nth-of-type(2),
-    .achievement_box:nth-of-type(4) {
-        border-radius: 8px 0 0 8px;
+    @keyframes desktopGleanSweep {
+        0% {
+            left: -50%;
+            opacity: 1;
+        }
+        100% {
+            left: 100%;
+            opacity: 0;
+        }
     }
 
     .achievement_text {
+        display: grid;
+        grid-template-columns: 19% minmax(0, 1fr) auto;
+        grid-template-rows: 1fr auto auto 1fr;
         align-items: stretch;
+        width: 100%;
+        padding: 0;
     }
 
-    .achievement_box:nth-of-type(1) .achievement_title,
-    .achievement_box:nth-of-type(2) .achievement_title,
-    .achievement_box:nth-of-type(3) .achievement_title,
-    .achievement_box:nth-of-type(4) .achievement_title {
+    .achievement_cta {
+        grid-column: 3;
+        grid-row: 1 / -1;
+        align-self: center;
+        width: auto;
+        min-width: 0;
+        height: auto;
+        margin: 0 32px 0 4px;
+        letter-spacing: 0;
+        font-size: calc(2.5rem * var(--fontFactor_SmallDesktop));
+        opacity: 0.45;
+    }
+
+    .achievement_box:hover .achievement_cta,
+    .achievement_box:focus-visible .achievement_cta {
+        transform: translateX(5px);
+        opacity: 0.9;
+    }
+
+    .achievement_title {
+        grid-column: 1;
+        grid-row: 1 / -1;
         align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         box-sizing: border-box;
-        min-height: 100%;
+        margin: 0;
+        padding: 0 14px;
+        border-radius: 4px 0 0 4px;
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+        transition: filter 0.3s ease;
         overflow: hidden;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        color: var(--text-primary);
+        font-size: calc(1.25rem * var(--fontFactor_SmallDesktop) * 0.88) !important;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.36);
         background:
             linear-gradient(90deg, rgba(255, 255, 255, 0.12), transparent 24%, transparent 74%, rgba(15, 23, 42, 0.18)),
             linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.04) 46%, rgba(79, 70, 229, 0.24)),
             linear-gradient(135deg, rgba(99, 102, 241, 0.88), rgba(129, 140, 248, 0.72));
-        border-radius: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
-        border-bottom: 1px solid rgba(49, 46, 129, 0.36);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.24),
             inset 0 -1px 0 rgba(79, 70, 229, 0.24),
-            inset 10px 0 18px rgba(255, 255, 255, 0.035),
             0 0 18px rgba(99, 102, 241, 0.16);
-        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.36);
-        letter-spacing: 0.13em;
     }
 
-    .achievement_box:nth-of-type(1) .achievement_title::before,
-    .achievement_box:nth-of-type(2) .achievement_title::before,
-    .achievement_box:nth-of-type(3) .achievement_title::before,
-    .achievement_box:nth-of-type(4) .achievement_title::before {
+    .achievement_title::before {
         content: '';
         position: absolute;
         inset: 0;
@@ -1342,46 +438,234 @@
         pointer-events: none;
     }
 
-    .achievement_box:nth-of-type(1) .achievement_title::after,
-    .achievement_box:nth-of-type(2) .achievement_title::after,
-    .achievement_box:nth-of-type(3) .achievement_title::after,
-    .achievement_box:nth-of-type(4) .achievement_title::after {
-        content: '';
-        position: absolute;
-        top: 14%;
-        width: 1px;
-        height: 72%;
-        background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-        opacity: 0.75;
-        pointer-events: none;
+    .achievement_box:hover .achievement_title,
+    .achievement_box:focus-visible .achievement_title {
+        filter: brightness(1.12);
     }
 
-    .achievement_box:nth-of-type(1) .achievement_title::after,
-    .achievement_box:nth-of-type(3) .achievement_title::after {
-        right: 0;
+    .achievement_name {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0;
+        padding: 5px 20px 1px;
+        text-align: left;
+        line-height: 1.25;
+        font-size: calc(1.5rem * var(--fontFactor_SmallDesktop) * 0.8) !important;
     }
 
-    .achievement_box:nth-of-type(2) .achievement_title::after,
-    .achievement_box:nth-of-type(4) .achievement_title::after {
-        left: 0;
+    .achievement_desc {
+        display: block;
+        grid-column: 2;
+        grid-row: 3;
+        margin: 0;
+        padding: 0 20px 5px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        text-align: left;
+        color: var(--text-muted);
+        font-size: calc(1rem * var(--fontFactor_SmallDesktop) * 0.9);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        position: relative;
+        z-index: 2;
     }
 
-    .achievement_box:hover .achievement_title {
-        background:
-            linear-gradient(90deg, rgba(255, 255, 255, 0.12), transparent 24%, transparent 74%, rgba(15, 23, 42, 0.18)),
-            linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.04) 46%, rgba(79, 70, 229, 0.24)),
-            linear-gradient(135deg, rgba(99, 102, 241, 0.88), rgba(129, 140, 248, 0.72));
+    .achievement_box:hover .achievement_desc {
+        color: var(--text-secondary);
+    }
+}
+
+@media screen and (min-width: 1900px) {
+    .achievement_box {
+        min-height: 60px;
+    }
+
+    .achievement_title {
+        font-size: calc(1.25rem * var(--fontFactor_Desktop) * 0.9) !important;
+    }
+
+    .achievement_name {
+        font-size: calc(1.5rem * var(--fontFactor_Desktop) * 0.82) !important;
     }
 
     .achievement_cta {
-        display: none;
+        font-size: calc(2.5rem * var(--fontFactor_Desktop));
+    }
+
+    .achievement_desc {
+        font-size: calc(1rem * var(--fontFactor_Desktop) * 0.9);
+    }
+}
+
+.achievement_name sup {
+    font-size: 0.62em;
+    line-height: 0;
+    vertical-align: super;
+}
+
+/* Mobile: refined strips */
+@media screen and (max-width: 599px) {
+    .achievement_box {
+        background:
+            linear-gradient(90deg, rgba(129, 140, 248, 0.12), transparent 42%),
+            rgba(48, 48, 78, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        box-shadow:
+            0 6px 18px rgba(0, 0, 0, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .achievement_box:hover {
+        transform: translateY(-2px);
+        border-color: rgba(165, 180, 252, 0.22);
+        box-shadow:
+            0 10px 26px rgba(0, 0, 0, 0.34),
+            0 0 18px rgba(99, 102, 241, 0.14),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .achievement_title {
+        flex: 0 0 auto;
+        width: 6.6em;
+        box-sizing: content-box;
+        margin: 0 0 0 14px;
+        padding: 2px 22px 2px 0;
+        border-right: none;
+        color: #c7d2fe;
+        font-size: calc(1.25rem * var(--fontFactor_Mobile) * 0.6) !important;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-align: left;
+        text-shadow: none;
+    }
+
+    .achievement_title::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        height: 36px;
+        transform: translateY(-50%);
+        right: 0;
+        width: 1px;
+        background: rgba(199, 210, 254, 0.2);
+        pointer-events: none;
+    }
+
+    .achievement_name {
+        padding: 0 6px 0 20px;
+        text-align: left;
+        letter-spacing: 0.01em;
+    }
+
+    .achievement_cta {
+        width: auto;
+        min-width: 0;
+        height: auto;
+        margin: 0 14px 0 6px;
+        font-size: calc(1.9rem * var(--fontFactor_Mobile));
+        font-weight: 400;
+        letter-spacing: 0;
+        background: linear-gradient(135deg, #c7d2fe, #6366f1 55%, #22d3ee);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        opacity: 0.9;
     }
 
     .profiles .work_profile #achievements_content .know_more {
         box-sizing: border-box;
-        width: 100%;
-        max-width: none;
-        padding-right: clamp(28px, 4vw, 64px);
-        padding-left: clamp(28px, 4vw, 64px);
+        padding-right: 12px;
     }
 }
+
+/* Desktop: unified strip, gradient label, partial divider */
+@media screen and (min-width: 1200px),
+       screen and (min-width: 600px) and (max-width: 1199px) and (min-height: 500px){
+    .achievement_text {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        align-items: center;
+    }
+
+    .achievement_title {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: stretch;
+        flex: unset;
+        box-sizing: content-box;
+        width: 7em;
+        min-height: 0;
+        margin: 0;
+        padding: 0 22px;
+        border-radius: 0;
+        border-right: none;
+        justify-content: center;
+        text-align: center;
+        background: none;
+        color: #a5a9fc;
+        -webkit-text-fill-color: currentColor;
+        box-shadow: none;
+        text-shadow: none;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        font-size: calc(1.25rem * var(--fontFactor_SmallDesktop) * 0.76) !important;
+    }
+
+    .achievement_title::before {
+        content: none;
+        display: none;
+    }
+
+    .achievement_title::after {
+        content: '';
+        position: absolute;
+        top: 12%;
+        bottom: 12%;
+        right: 0;
+        width: 1px;
+        background: rgba(199, 210, 254, 0.2);
+        pointer-events: none;
+    }
+
+    .achievement_name {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: end;
+        padding: 4px 20px 1px 34px;
+    }
+
+    .achievement_desc {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: start;
+        padding: 0 20px 4px 34px;
+    }
+
+    .achievement_cta {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        align-self: center;
+        opacity: 0.74;
+    }
+
+    .achievement_box:hover .achievement_cta,
+    .achievement_box:focus-visible .achievement_cta {
+        opacity: 0.96;
+    }
+
+    .achievement_box:hover .achievement_title,
+    .achievement_box:focus-visible .achievement_title {
+        filter: none;
+    }
+}
+
+@media screen and (min-width: 1900px) {
+    .achievement_title {
+        font-size: calc(1.25rem * var(--fontFactor_Desktop) * 0.78) !important;
+    }
+}
+

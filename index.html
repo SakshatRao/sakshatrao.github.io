@@ -37,7 +37,7 @@
         "name": "Sakshat Rao",
         "url": "https://sakshatrao.github.io/",
         "image": "https://sakshatrao.github.io/Images/Frontpage/sakshat_frontpage.webp",
-        "jobTitle": "Verification Engineer",
+        "jobTitle": "Senior Verification Engineer",
         "worksFor": {
             "@type": "Organization",
             "name": "NVIDIA"
@@ -138,17 +138,17 @@
     </script>
     
     <!-- Importing Styles -->
-    <link rel="stylesheet" type="text/css" href="CSS/styles.css?v=20260610-mobile-poem-book-height">
-    <link rel="stylesheet" type="text/css" href="CSS/frontpage.css?v=20260530-frontpage-text-spacing">
-    <link rel="stylesheet" type="text/css" href="CSS/scroll.css">
-    <link rel="stylesheet" type="text/css" href="CSS/about.css">
-    <link rel="stylesheet" type="text/css" href="CSS/experience.css">
-    <link rel="stylesheet" type="text/css" href="CSS/skills.css?v=20260529-skill-heading-purple">
-    <link rel="stylesheet" type="text/css" href="CSS/achievements.css?v=20260530-achievement-arrow-glyph-large">
-    <link rel="stylesheet" type="text/css" href="CSS/projects.css?v=20260529-project-card-interaction">
-    <link rel="stylesheet" type="text/css" href="CSS/contacts.css?v=20260609-contact-gap">
+    <link rel="stylesheet" type="text/css" href="CSS/styles.css?v=20261227-tablet-knowmore">
+    <link rel="stylesheet" type="text/css" href="CSS/frontpage.css?v=20261225-desktop-on-tablet">
+    <link rel="stylesheet" type="text/css" href="CSS/scroll.css?v=20261225-desktop-on-tablet">
+    <link rel="stylesheet" type="text/css" href="CSS/about.css?v=20261225-desktop-on-tablet">
+    <link rel="stylesheet" type="text/css" href="CSS/experience.css?v=20261225-desktop-on-tablet">
+    <link rel="stylesheet" type="text/css" href="CSS/skills.css?v=20261225-desktop-on-tablet">
+    <link rel="stylesheet" type="text/css" href="CSS/achievements.css?v=20261227-knowmore-align">
+    <link rel="stylesheet" type="text/css" href="CSS/projects.css?v=20261225-desktop-on-tablet">
+    <link rel="stylesheet" type="text/css" href="CSS/contacts.css?v=20261225-desktop-on-tablet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" type="text/css" href="CSS/footer.css">
+    <link rel="stylesheet" type="text/css" href="CSS/footer.css?v=20261225-desktop-on-tablet">
 
     <!-- Adding website logo -->
     <link rel="shortcut icon" type="image/x-icon" href="https://sakshatrao.github.io/favicon.ico">
@@ -158,31 +158,24 @@
 
 </head>
 <body>
+    <div class="page_backdrop" aria-hidden="true"></div>
     <main itemscope itemtype="https://schema.org/Person" id='main_body'>
         <!-- Frontpage -->
         <div id="frontpage">
             <div id="frontpage_content">
                 <div id="frontpage_img">
-                    <img src="./Images/Frontpage/sakshat_frontpage.webp?v=20260602-img-opt" srcset="./Images/Responsive/sakshat_frontpage-480.webp?v=20260602-img-opt 480w, ./Images/Responsive/sakshat_frontpage-800.webp?v=20260602-img-opt 800w, ./Images/Frontpage/sakshat_frontpage.webp?v=20260602-img-opt 1721w" sizes="(max-width: 768px) 62vw, 400px" alt="Sakshat Rao - Verification Engineer at NVIDIA" width="400" height="400" loading="eager" decoding="async" fetchpriority="high">
+                    <img src="./Images/Frontpage/sakshat_frontpage.webp?v=20260602-img-opt" srcset="./Images/Responsive/sakshat_frontpage-480.webp?v=20260602-img-opt 480w, ./Images/Responsive/sakshat_frontpage-800.webp?v=20260602-img-opt 800w, ./Images/Frontpage/sakshat_frontpage.webp?v=20260602-img-opt 1721w" sizes="(max-width: 768px) 62vw, 400px" alt="Sakshat Rao - Senior Verification Engineer at NVIDIA" width="400" height="400" loading="eager" decoding="async" fetchpriority="high">
                 </div>
                 <div id="frontpage_text">
                     <h2 class='frontpage_text1'>My name is</h2>
                     <h1 class='frontpage_text2 rainbow' itemprop="name">Sakshat Rao</h1>
-                    <div class="frontpage_actions">
-                        <a class="frontpage_profile_button frontpage_profile_work" href="#profiles" data-profile-target="work">
-                            <span>Digital Resume</span>
-                            <span class="frontpage_button_arrow" aria-hidden="true"></span>
-                        </a>
-                        <a class="frontpage_profile_button frontpage_profile_personal" href="#profiles" data-profile-target="personal">
-                            <span>Personal Portfolio</span>
-                            <span class="frontpage_button_arrow" aria-hidden="true"></span>
-                        </a>
-                    </div>
                 </div>
             </div>
+            <a href="#profiles" class="scroll_button" data-profile-target="work" aria-label="Scroll to digital resume"><span></span></a>
+            <a href="#profiles" class="scroll_button_2" data-profile-target="work" aria-label="Scroll to digital resume"><span></span></a>
         </div>
 
-        <section id="profiles" class="profiles" data-active-profile="work">
+        <section id="profiles" class="profiles chrome-pending" data-active-profile="work">
             <div class="profile_chrome" aria-label="Profile controls">
                 <div class="profile_toggle_group" role="tablist" aria-label="Choose view">
                     <button type="button" class="profile_toggle active" data-profile-target="work" role="tab" aria-selected="true">Digital Resume</button>
@@ -220,14 +213,14 @@
                             <span class='timeline_circle'></span>
                             <div class="timeline_info">
                                 <div class="timeline_date">
-                                    <p>2021</p>
+                                    <p>2021&ndash;present</p>
                                 </div>
                                 <div class="timeline_text">
                                     <div class='timeline_title'>
-                                        <h5><span itemprop="jobTitle">Verification Engineer</span><br><span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><span itemprop="name"><small>NVIDIA</small></span></span></h5>
+                                        <h5><span itemprop="jobTitle">Snr. Verification Engineer</span><br><span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><span itemprop="name"><small>NVIDIA</small></span></span></h5>
                                     </div>
                                     <div class='timeline_descr'>
-                                        <p>I have primarily worked on performance verification for Spectrum Switches & safety verification for Tegra SoCs.</p>
+                                        <p>I have primarily worked on performance verification for Spectrum switches & safety verification for Tegra SoCs.</p>
                                     </div>
                                 </div>
                             </div>
@@ -243,7 +236,7 @@
                                         <h5>Hardware Intern<br><small>NVIDIA</small></h5>
                                     </div>
                                     <div class='timeline_descr'>
-                                        <p>I learned and applied formal verification techniques during my 2-month internship.</p>
+                                        <p>I learned and applied formal verification techniques to verify a protocol converter design during my 2-month internship.</p>
                                     </div>
                                 </div>
                             </div>
@@ -252,7 +245,7 @@
                             <span class='timeline_circle'></span>
                             <div class="timeline_info">
                                 <div class="timeline_date">
-                                    <p>2017</p>
+                                    <p>2017&ndash;21</p>
                                 </div>
                                 <div class="timeline_text">
                                     <div class='timeline_title'>
@@ -287,7 +280,7 @@
                         <div class="skills_boxes">
                             <div class="skill_box">
                                 <p class="skill_name" itemprop="knowsAbout">Hardware Verification</p>
-                                <p class="skill_info1">I have developed skills in functional verification, testbench design & post-silicon validation.</p>
+                                <p class="skill_info1">Experienced in functional & performance unit & cluster verification.</p>
                                 <div class="skill_tags" aria-label="Programming languages">
                                     <span itemprop="knowsAbout">SV-UVM</span>
                                     <span itemprop="knowsAbout">Specman E</span>
@@ -295,7 +288,7 @@
                             </div>
                             <div class="skill_box">
                                 <p class="skill_name" itemprop="knowsAbout">Embedded Design</p>
-                                <p class="skill_info1">I am experienced in embedded coding, IoT system design & driver development.</p>
+                                <p class="skill_info1">Skilled in embedded coding, IoT system design & driver development.</p>
                                 <div class="skill_tags" aria-label="Programming languages">
                                     <span itemprop="knowsAbout">C++</span>
                                     <span itemprop="knowsAbout">C</span>
@@ -303,7 +296,7 @@
                             </div>
                             <div class="skill_box">
                                 <p class="skill_name" itemprop="knowsAbout">Data Analysis</p>
-                                <p class="skill_info1">I continue building skills in hypothesis testing, feature engineering and clean data visualizations.</p>
+                                <p class="skill_info1">Improving in feature engineering and clean data visualizations.</p>
                                 <div class="skill_tags" aria-label="Programming languages">
                                     <span itemprop="knowsAbout">Python</span>
                                     <span itemprop="knowsAbout">R</span>
@@ -354,7 +347,8 @@
                                 </div>
                                 <div class='achievement_text'>
                                     <h5 class='achievement_title'>Winning Team</h5>
-                                    <h4 class='achievement_name' itemprop="award">Wharton People Analytics<br>Case Competition 2021</h4>
+                                    <h4 class='achievement_name' itemprop="award">Wharton People Analytics<br class="mobile_br"> Case Competition 2021</h4>
+                                    <p class="achievement_desc">Using reinforcement learning to optimize offer distribution for TFA</p>
                                     <span class="achievement_cta" aria-hidden="true">&raquo;</span>
                                 </div>
                             </a>
@@ -365,6 +359,7 @@
                                 <div class='achievement_text'>
                                     <h5 class='achievement_title'> Winning Team </h5>
                                     <h4 class='achievement_name' itemprop="award">ASEAN-India Hackathon 2021</h4>
+                                    <p class="achievement_desc">Risk analytics &amp; satellite imagery to defend ships against piracy</p>
                                     <span class="achievement_cta" aria-hidden="true">&raquo;</span>
                                 </div>
                             </a>
@@ -375,6 +370,7 @@
                                 <div class='achievement_text'>
                                     <h5 class='achievement_title'>  Winning Team  </h5>
                                     <h4 class='achievement_name' itemprop="award">Smart India Hackathon 2020</h4>
+                                    <p class="achievement_desc">Cotton price forecasting with an e-commerce website &amp; app</p>
                                     <span class="achievement_cta" aria-hidden="true">&raquo;</span>
                                 </div>
                             </a>
@@ -384,7 +380,8 @@
                                 </div>
                                 <div class='achievement_text'>
                                     <h5 class='achievement_title'> Winner </h5>
-                                    <h4 class='achievement_name' itemprop="award">R2 Data Labs Hackathon 2023</h4>
+                                    <h4 class='achievement_name' itemprop="award">R<sup>2</sup> Data Labs Hackathon 2023</h4>
+                                    <p class="achievement_desc">Platform for airlines to discover viable &amp; profitable new air routes</p>
                                     <span class="achievement_cta" aria-hidden="true">&raquo;</span>
                                 </div>
                             </a>
@@ -416,32 +413,13 @@
                                         <img src="https://img.youtube.com/vi/t0MK1a7VLh0/hqdefault.jpg" alt="Smart Hospital IoT Project by Sakshat Rao - Automated Patient Health Monitoring System" width="480" height="360" loading="lazy">
                                     </div>
                                     <div class="project_text">
-                                        <h5 class='project_title'>Hospital Operation Management System</h5>
-                                        <p class='project_descr'>Automated & continuous Patient Health Monitoring IoT system integrated to a web server</p>
+                                        <h5 class='project_title'><span class='text_long'>Hospital Operation Management System</span><span class='text_short'>Hospital Operation System</span></h5>
+                                        <p class='project_descr'><span class='text_long'>Automated patient health monitoring IoT system integrated to a web server</span><span class='text_short'>Automated patient health monitoring IoT system</span></p>
                                         <div class='project_buttons'>
                                             <a href="https://www.youtube.com/watch?v=t0MK1a7VLh0&list=PLCR3DBlE5tQzeM-mrDAG539wftLftTnCd&index=2" class='project_button' target="_blank" rel="noopener noreferrer" aria-label="Watch Hospital Operation Management System demo">
-                                                <p>▶</p>
+                                                <p>▶&#xFE0E;</p>
                                             </a>
                                             <!-- <a href="https://github.com/SakshatRao/SmartHospital" class='project_extra_button' target="_blank" rel="noopener noreferrer">
-                                                <p>Code</p>
-                                            </a> -->
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="project_box snake-border">
-                                <div class='project_box_info'>
-                                    <div class="project_image">
-                                        <img src="https://img.youtube.com/vi/edR0hk6SKzE/hqdefault.jpg" alt="AI-boosted Online Ordering System by Sakshat Rao - CubeStops Virtual Menu with AI Recommendations" width="480" height="360" loading="lazy">
-                                    </div>
-                                    <div class="project_text">
-                                        <h5 class='project_title'>AI-boosted Online Ordering for CubeStops</h5>
-                                        <p class='project_descr'>Virtual food menu with AI-assisted recommendation and customer feedback</p>
-                                        <div class='project_buttons'>
-                                            <a href="https://www.youtube.com/watch?v=edR0hk6SKzE&list=PLCR3DBlE5tQzeM-mrDAG539wftLftTnCd&index=3" class='project_button' target="_blank" rel="noopener noreferrer" aria-label="Watch AI-boosted Online Ordering demo">
-                                                <p>▶</p>
-                                            </a>
-                                            <!-- <a href="https://github.com/SakshatRao/CubeHighwayHackathonWebApp" class='project_extra_button' target="_blank" rel="noopener noreferrer">
                                                 <p>Code</p>
                                             </a> -->
                                         </div>
@@ -454,11 +432,11 @@
                                         <img src="https://img.youtube.com/vi/WVtYt4UV8-g/hqdefault.jpg" alt="Signalytics Project by Sakshat Rao - Traffic Signal Scheduling Simulation Tool" width="480" height="360" loading="lazy">
                                     </div>
                                     <div class="project_text">
-                                        <h5 class='project_title'>Signalytics</h5>
-                                        <p class='project_descr'>Simulation & analytics tool for testing dynamic traffic signal scheduling algorithms</p>
+                                        <h5 class='project_title'>Signalytics Simulations</h5>
+                                        <p class='project_descr'><span class='text_long'>Simulation-based analytics for dynamic traffic signal scheduling algorithms</span><span class='text_short'>Analytics for dynamic traffic scheduler algorithms</span></p>
                                         <div class='project_buttons'>
                                             <a href="https://youtu.be/WVtYt4UV8-g" class='project_button' target="_blank" rel="noopener noreferrer" aria-label="Watch Signalytics demo">
-                                                <p>▶</p>
+                                                <p>▶&#xFE0E;</p>
                                             </a>
                                             <!-- <a href="https://github.com/SakshatRao/Signalytics" class='project_extra_button' target="_blank" rel="noopener noreferrer">
                                                 <p>Code</p>
@@ -474,11 +452,30 @@
                                     </div>
                                     <div class="project_text">
                                         <h5 class='project_title'>Data Analysis on Kaggle</h5>
-                                        <p class='project_descr'>Interesting analyses & insightful visualizations on various Kaggle datasets</p>
+                                        <p class='project_descr'><span class='text_long'>Interestingly fun analyses & insightful visualizations on Kaggle datasets</span><span class='text_short'>Interesting analyses & visualizations on Kaggle</span></p>
                                         <div class='project_buttons'>
                                             <a href="https://www.kaggle.com/sakshatrao/code" class='project_button' target="_blank" rel="noopener noreferrer" aria-label="Open Kaggle notebooks">
-                                                <p>🔗</p>
+                                                <p><span class='text_long'><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M18 8h2v10a2 2 0 0 1-2 2"/><path d="M8 8h6M8 12h6M8 16h4"/></svg></span><span class='text_short'>▶&#xFE0E;</span></p>
                                             </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project_box snake-border">
+                                <div class='project_box_info'>
+                                    <div class="project_image">
+                                        <img src="https://img.youtube.com/vi/edR0hk6SKzE/hqdefault.jpg" alt="AI-boosted Online Ordering System by Sakshat Rao - CubeStops Virtual Menu with AI Recommendations" width="480" height="360" loading="lazy">
+                                    </div>
+                                    <div class="project_text">
+                                        <h5 class='project_title'><span class='text_long'>Online Ordering System for CubeStops</span><span class='text_short'>Online Food Ordering System</span></h5>
+                                        <p class='project_descr'><span class='text_long'>Virtual food menu integrated with AI-assisted recommendation</span><span class='text_short'>Virtual menu with AI-based recommendations</span></p>
+                                        <div class='project_buttons'>
+                                            <a href="https://www.youtube.com/watch?v=edR0hk6SKzE&list=PLCR3DBlE5tQzeM-mrDAG539wftLftTnCd&index=3" class='project_button' target="_blank" rel="noopener noreferrer" aria-label="Watch AI-boosted Online Ordering demo">
+                                                <p>▶&#xFE0E;</p>
+                                            </a>
+                                            <!-- <a href="https://github.com/SakshatRao/CubeHighwayHackathonWebApp" class='project_extra_button' target="_blank" rel="noopener noreferrer">
+                                                <p>Code</p>
+                                            </a> -->
                                         </div>
                                     </div>
                                 </div>
@@ -510,20 +507,20 @@
                                         <div class="personal_story_card">
                                             <div class="story_photo_stack" aria-label="Udupi photo pair">
                                                 <img class="story_photo_main" src="./Images/About/udupi_pic1.webp?v=20260602-img-opt" srcset="./Images/Responsive/udupi_pic1-320.webp?v=20260602-img-opt 320w, ./Images/Responsive/udupi_pic1-480.webp?v=20260602-img-opt 480w, ./Images/About/udupi_pic1.webp?v=20260602-img-opt 2028w" sizes="(max-width: 768px) 106px, 230px" alt="Udupi memory photo" width="300" height="200" loading="lazy" decoding="async">
-                                                <img class="story_photo_memory" src="./Images/About/udupi_pic2.webp?v=20260602-img-opt" srcset="./Images/Responsive/udupi_pic2-320.webp?v=20260602-img-opt 320w, ./Images/Responsive/udupi_pic2-480.webp?v=20260602-img-opt 480w, ./Images/About/udupi_pic2.webp?v=20260602-img-opt 1080w" sizes="(max-width: 768px) 106px, 230px" alt="" width="300" height="200" loading="lazy" decoding="async">
+                                                <img class="story_photo_memory story_photo_trim_left" src="./Images/About/udupi_pic2.webp?v=20260602-img-opt" srcset="./Images/Responsive/udupi_pic2-320.webp?v=20260602-img-opt 320w, ./Images/Responsive/udupi_pic2-480.webp?v=20260602-img-opt 480w, ./Images/About/udupi_pic2.webp?v=20260602-img-opt 1080w" sizes="(max-width: 768px) 106px, 230px" alt="" width="300" height="200" loading="lazy" decoding="async">
                                             </div>
                                             <div class="story_place_text">
                                                 <h5>Born in<br><span itemprop="birthPlace" itemscope itemtype="https://schema.org/Place"><span itemprop="name">Udupi</span></span></h5>
                                                 <div class="story_tags" aria-label="Udupi tags">
                                                     <span>Tuluva Pride ❤️</span>
-                                                    <span>Churmuri &amp; Goli Soda 🍹</span>
+                                                    <span>Keyboard Prodigy 🎹</span>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="personal_story_card">
                                             <div class="story_photo_stack" aria-label="Mumbai photo pair">
-                                                <img class="story_photo_main" src="./Images/About/keyboard.webp?v=20260602-img-opt" srcset="./Images/Responsive/keyboard-320.webp?v=20260602-img-opt 320w, ./Images/About/keyboard.webp?v=20260602-img-opt 480w" sizes="(max-width: 768px) 106px, 230px" alt="Sakshat Rao playing keyboard" width="300" height="200" loading="lazy" decoding="async">
-                                                <img class="story_photo_memory" src="./Images/About/siblings.webp?v=20260602-img-opt" srcset="./Images/Responsive/siblings-320.webp?v=20260602-img-opt 320w, ./Images/About/siblings.webp?v=20260602-img-opt 480w" sizes="(max-width: 768px) 106px, 230px" alt="" width="300" height="200" loading="lazy" decoding="async">
+                                                <img class="story_photo_main" src="./Images/About/siblings.webp?v=20260602-img-opt" srcset="./Images/Responsive/siblings-320.webp?v=20260602-img-opt 320w, ./Images/About/siblings.webp?v=20260602-img-opt 480w" sizes="(max-width: 768px) 106px, 230px" alt="Sakshat Rao with siblings" width="300" height="200" loading="lazy" decoding="async">
+                                                <img class="story_photo_memory" src="./Images/About/keyboard.webp?v=20260602-img-opt" srcset="./Images/Responsive/keyboard-320.webp?v=20260602-img-opt 320w, ./Images/About/keyboard.webp?v=20260602-img-opt 480w" sizes="(max-width: 768px) 106px, 230px" alt="" width="300" height="200" loading="lazy" decoding="async">
                                             </div>
                                             <div class="story_place_text">
                                                 <h5>Brought up in<br><span itemprop="homeLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name">Mumbai</span></span></h5>
@@ -541,8 +538,8 @@
                                             <div class="story_place_text">
                                                 <h5>Living in<br><span itemprop="homeLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name">Bengaluru</span></span></h5>
                                                 <div class="story_tags" aria-label="Bengaluru tags">
-                                                    <span>Chashmish Muchhad 👓</span>
-                                                    <span>Work Hard, Play Harder 👟</span>
+                                                    <span>Selective Workaholic 💻</span>
+                                                    <span>Football Fanatic ⚽</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -563,81 +560,81 @@
                                     <div class="music_showcase">
                                         <div class="music_intro">
                                             <div>
-                                                <h5>I have played keyboard for 15+ years and love exploring other instruments too.</h5>
-                                                <p>I have been part of my school, college &amp; office music clubs where I've enjoyed jamming, performing in live shows and producing music videos.</p>
+                                                <h5>I have played keyboard for 15+ years and enjoy composing & writing songs.</h5>
+                                                <p>Participating with my school, college &amp; office music clubs, I've enjoyed jamming, performing in live shows and creating original content.</p>
                                             </div>
                                         </div>
                                         <div class="music_video_carousel" data-music-carousel aria-label="Music video showcase">
                                             <button class="carousel_button carousel_button_prev" type="button" aria-label="Previous music video"></button>
                                             <div class="music_carousel_stage">
-                                                <div class="video_embed_card is-active" role="button" tabindex="0" data-carousel-card data-video-id="brHAFlcAPL8" data-video-title="Beparvaah">
-                                                    <img src="https://img.youtube.com/vi/brHAFlcAPL8/hqdefault.jpg" alt="Beparvaah YouTube thumbnail" loading="lazy">
+                                                <div class="video_embed_card is-active" role="button" tabindex="0" data-carousel-card data-video-id="UXDeEaBjCfQ" data-video-title="Kaagaz Ki Kashti">
+                                                    <img src="https://img.youtube.com/vi/UXDeEaBjCfQ/hqdefault.jpg" alt="Kaagaz Ki Kashti YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
-                                                        <h5>Beparvaah</h5>
-                                                        <p>Lyricist, Composer, Keyboardist, Backing Vocalist</p>
+                                                        <h5>Kaagaz Ki Kashti</h5>
+                                                        <p><span class="text_long">Composition, Lyrics, Music Production, Backing Vocals</span><span class="text_short">Composition, Lyrics, Music</span></p>
                                                     </div>
                                                 </div>
                                                 <div class="video_embed_card is-next" role="button" tabindex="0" data-carousel-card data-video-id="bINN1k6DGBI" data-video-title="Tum Hi Ho">
                                                     <img src="https://img.youtube.com/vi/bINN1k6DGBI/hqdefault.jpg" alt="Tum Hi Ho YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
-                                                        <h5>Tum Hi Ho</h5>
-                                                        <p>Keyboardist, Video Director</p>
+                                                        <h5>Tum Hi Ho - Rock Cover</h5>
+                                                        <p><span class="text_long">Keyboard, Video Production</span><span class="text_short">Keyboard, Video</span></p>
                                                     </div>
                                                 </div>
                                                 <div class="video_embed_card is-hidden" role="button" tabindex="-1" data-carousel-card data-video-id="0EjSgTodJzU" data-video-title="Kesariya">
                                                     <img src="https://img.youtube.com/vi/0EjSgTodJzU/hqdefault.jpg" alt="Kesariya YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
-                                                        <h5>Kesariya</h5>
-                                                        <p>Keyboardist</p>
+                                                        <h5>Kesariya - Cover</h5>
+                                                        <p><span class="text_long">Music Production, Video Production</span><span class="text_short">Music, Video</span></p>
                                                     </div>
                                                 </div>
                                                 <div class="video_embed_card is-hidden" role="button" tabindex="-1" data-carousel-card data-video-id="kfADGfRIPMo" data-video-title="Chaleya">
                                                     <img src="https://img.youtube.com/vi/kfADGfRIPMo/hqdefault.jpg" alt="Chaleya YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
-                                                        <h5>Chaleya</h5>
-                                                        <p>Keyboardist</p>
+                                                        <h5>Chaleya - Cover</h5>
+                                                        <p><span class="text_long">Music Production, Video Production</span><span class="text_short">Music, Video</span></p>
                                                     </div>
                                                 </div>
                                                 <div class="video_embed_card is-hidden" role="button" tabindex="-1" data-carousel-card data-video-id="r2AppQRdUsY" data-video-title="Patriotic Medley">
                                                     <img src="https://img.youtube.com/vi/r2AppQRdUsY/hqdefault.jpg" alt="Patriotic Medley YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
                                                         <h5>Patriotic Medley</h5>
-                                                        <p>Keyboardist</p>
+                                                        <p><span class="text_long">Keyboard</span><span class="text_short">Keyboard</span></p>
                                                     </div>
                                                 </div>
                                                 <div class="video_embed_card is-hidden" role="button" tabindex="-1" data-carousel-card data-video-id="dy88O4A33XI" data-video-title="Pasoori">
                                                     <img src="https://img.youtube.com/vi/dy88O4A33XI/hqdefault.jpg" alt="Pasoori YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
-                                                        <h5>Pasoori</h5>
-                                                        <p>Keyboardist</p>
+                                                        <h5>Pasoori - Cover</h5>
+                                                        <p><span class="text_long">Music Production</span><span class="text_short">Music</span></p>
                                                     </div>
                                                 </div>
                                                 <div class="video_embed_card is-hidden" role="button" tabindex="-1" data-carousel-card data-video-id="yZshsszY048" data-video-title="English Love Medley">
                                                     <img src="https://img.youtube.com/vi/yZshsszY048/hqdefault.jpg" alt="English Love Medley YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
                                                         <h5>English Love Medley</h5>
-                                                        <p>Keyboardist</p>
+                                                        <p><span class="text_long">Keyboard, Video Production</span><span class="text_short">Keyboard, Video</span></p>
                                                     </div>
                                                 </div>
                                                 <div class="video_embed_card is-hidden" role="button" tabindex="-1" data-carousel-card data-video-id="80v9mxHdlqM" data-video-title="Soch">
                                                     <img src="https://img.youtube.com/vi/80v9mxHdlqM/hqdefault.jpg" alt="Soch YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
-                                                        <h5>Soch</h5>
-                                                        <p>Guitarist, Keyboardist</p>
+                                                        <h5>Soch - Cover</h5>
+                                                        <p><span class="text_long">Music Production</span><span class="text_short">Music</span></p>
                                                     </div>
                                                 </div>
                                                 <div class="video_embed_card is-hidden" role="button" tabindex="-1" data-carousel-card data-video-id="iqj7ehWn5jQ" data-video-title="Bengali Medley">
                                                     <img src="https://img.youtube.com/vi/iqj7ehWn5jQ/hqdefault.jpg" alt="Bengali Medley YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
                                                         <h5>Bengali Medley</h5>
-                                                        <p>Saxophonist, Keyboardist</p>
+                                                        <p><span class="text_long">Music Production, Video Production</span><span class="text_short">Music, Video</span></p>
                                                     </div>
                                                 </div>
-                                                <div class="video_embed_card is-prev" role="button" tabindex="0" data-carousel-card data-video-id="UXDeEaBjCfQ" data-video-title="Kaagaz Ki Kashti">
-                                                    <img src="https://img.youtube.com/vi/UXDeEaBjCfQ/hqdefault.jpg" alt="Kaagaz Ki Kashti YouTube thumbnail" loading="lazy">
+                                                <div class="video_embed_card is-prev" role="button" tabindex="0" data-carousel-card data-video-id="brHAFlcAPL8" data-video-title="Beparvaah">
+                                                    <img src="https://img.youtube.com/vi/brHAFlcAPL8/hqdefault.jpg" alt="Beparvaah YouTube thumbnail" loading="lazy">
                                                     <div class="video_card_overlay">
-                                                        <h5>Kaagaz Ki Kashti</h5>
-                                                        <p>Lyricist, Composer, Keyboardist, Backing Vocalist</p>
+                                                        <h5>Beparvaah</h5>
+                                                        <p><span class="text_long">Composition, Lyrics, Music Production, Backing Vocals</span><span class="text_short">Lyrics, Composition, Music</span></p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -659,8 +656,9 @@
                                 <div class="page_info">
                                     <div class="sports_showcase">
                                         <div class="personal_feature_text sports_copy">
-                                            <h5>I love to regularly play football, cricket and other sports with friends. I have participated in corporate tournaments as part of <span>NVIDIA's football team</span> as a goalkeeper.</h5>
-                                            <h5>I have also recently started taking part in long-distance running events, earning multiple <span>21km half-marathon medals</span> in the last year. I am training to attempt a full 42km marathon this year.</h5>
+                                            <h5 class="sports_desktop_text">I love to regularly play football and cricket with friends. I am part of NVIDIA's football team as a goalkeeper and have participated in several tournaments.</h5>
+                                            <h5 class="sports_mobile_text">I love to regularly play football and cricket with friends. I also practice long-distance running with multiple 21km half-marathons completed.</h5>
+                                            <p class="sports_subtext">I also try to practice long-distance running whenever I can. I have completed multiple 21km half-marathons, with the aim to someday complete  a full marathon.</p>
                                         </div>
                                         <div class="sports_photo_grid sports_wall" aria-label="Sports photo wall">
                                             <figure class="sports_frame sports_frame_awards">
@@ -706,11 +704,17 @@
                                         </div>
                                         <div class="personal_feature_text writing_copy">
                                             <h5>
-                                                <span class="writing_desktop_heading">Poetry is an occasional interest of mine. I write whenever the intent to write feels natural.</span>
-                                                <span class="writing_mobile_heading">Poetry &amp; songwriting are occasional interests of mine. I write whenever the intent to write feels natural.</span>
+                                                <span class="writing_desktop_heading">Poetry is an occasional interest of mine. I write whenever the desire to write feels natural.</span>
+                                                <span class="writing_mobile_heading">Poetry &amp; songwriting are my occasional interests. With each word, I'm continuing to learn more about writing expressively.</span>
                                             </h5>
-                                            <p class="writing_desktop_subtext">My interest in poetry paired with my music knowledge helps me excel at songwriting too. I like experimenting with different rhyming schemes and creative metaphors. I would also like to explore short story writing and script writing in the future.</p>
+                                            <p class="writing_desktop_subtext">My interest in poetry paired with my musical knowledge helps me enjoy songwriting too. With each word, I'm continuing to learn more about writing expressively.</p>
                                         </div>
+                                        <a class="writing_medium_link" href="https://medium.com/@sakshatrao" target="_blank" rel="noopener noreferrer">
+                                            <span>Read My</span>
+                                            <span>Writing</span>
+                                            <span class="writing_medium_arrow" aria-hidden="true">&#8599;</span>
+                                            <span class="writing_medium_last">Collection</span>
+                                        </a>
                                         <div class="poetry_carousel" data-poetry-carousel data-poem-files="./Writing/thunder_against_the_clouds.txt,./Writing/no_regrets.txt,./Writing/afterlife.txt,./Writing/swiss_bliss.txt,./Writing/an_oasis_in_the_city.txt,./Writing/little_brown_pot.txt,./Writing/master_of_the_mind.txt,./Writing/starless_night.txt,./Writing/the_dreamy_sky_above_the_stony_reality.txt,./Writing/those_moments.txt,./Writing/two_strangers.txt,./Writing/water_shortage.txt,./Writing/the_seedling.txt,./Writing/walking_home.txt" aria-label="Writing showcase">
                                             <button class="poetry_arrow poetry_arrow_prev" type="button" aria-label="Previous writing"></button>
                                             <div class="poetry_stage" data-poetry-stage aria-live="polite">
@@ -739,11 +743,11 @@
                                         <div class="dance_photo_stack">
                                             <img class="dance_photo is-dance-left" role="button" tabindex="0" data-dance-photo src="./Images/About/dance2.webp?v=20260602-img-opt" srcset="./Images/Responsive/dance2-480.webp?v=20260602-img-opt 480w, ./Images/Responsive/dance2-800.webp?v=20260602-img-opt 800w, ./Images/About/dance2.webp?v=20260602-img-opt 1000w" sizes="(max-width: 768px) 32vw, 260px" alt="Sakshat Rao performing Bollywood dance at an office event" width="1000" height="1500" loading="lazy" decoding="async">
                                             <img class="dance_photo is-dance-active" role="button" tabindex="0" data-dance-photo src="./Images/About/dance.webp?v=20260602-img-opt" srcset="./Images/Responsive/dance-480.webp?v=20260602-img-opt 480w, ./Images/Responsive/dance-800.webp?v=20260602-img-opt 800w, ./Images/About/dance.webp?v=20260602-img-opt 1000w" sizes="(max-width: 768px) 64vw, 520px" alt="Sakshat Rao dancing" width="1000" height="1500" loading="lazy" decoding="async">
-                                            <img class="dance_photo is-dance-right" role="button" tabindex="0" data-dance-photo src="./Images/About/dance3.webp?v=20260602-img-opt" srcset="./Images/Responsive/dance3-480.webp?v=20260602-img-opt 480w, ./Images/Responsive/dance3-800.webp?v=20260602-img-opt 800w, ./Images/About/dance3.webp?v=20260602-img-opt 1000w" sizes="(max-width: 768px) 32vw, 260px" alt="Sakshat Rao in a group dance performance" width="1000" height="1500" loading="lazy" decoding="async">
+                                            <img class="dance_photo is-dance-right" role="button" tabindex="0" data-dance-photo src="./Images/About/dance5.webp" alt="Sakshat Rao in a dance performance" width="1000" height="1500" loading="lazy" decoding="async">
                                         </div>
-                                        <div class="personal_feature_text">
-                                            <h5>Dance is a recent addition to the list of things I enjoy learning and doing.</h5>
-                                            <p>I am part of the dance club at my office and have performed bollywood &amp; freestyle dances at company events. But there are many things yet to learn, which I look forward to.</p>
+                                        <div class="personal_feature_text dance_copy">
+                                            <h5>Dance has become a recent source of enjoyment for me.<span class="dance_mobile_extra"> There's still a lot to learn, but I'm getting better - one step at a time.</span></h5>
+                                            <p>I am part of the office dance club and have enjoyed performing at live shows. There's still a lot to learn, but I'm getting better - one step at a time.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -762,24 +766,27 @@
                 </div>
                 <div class="page_info">
                     <div class="contact_info">
-                        <div class="contact_residence">
-                            <div class="contact_card">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <h5 itemprop="address">Bengaluru, India</h5>
-                            </div>
-                        </div>
+                        <div class="contact_cards">
                         <div class="contact_mail">
                             <div class="contact_card">
                                 <i class="fa-solid fa-envelope"></i>
-                                <h5><a href="mailto:sakshatrao99@gmail.com" itemprop="email">sakshatrao99@gmail.com</a></h5>
+                                    <h5><a href="mailto:sakshatrao99@gmail.com" itemprop="email">sakshatrao99@gmail.com</a></h5>
                             </div>
                         </div>
                         <div class="contact_resume">
-                            <a class="contact_card contact_resume_link" href="./Resume_SakshatRao.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Sakshat Rao's resume in a new tab">
-                                <i class="fa-solid fa-file"></i>
-                                <h5>View My Resume</h5>
-                            </a>
+                            <div class="contact_card">
+                                <i class="fa-solid fa-file-lines"></i>
+                                    <h5><a href="./Resume_SakshatRao.pdf" target="_blank" rel="noopener noreferrer">View My Resume</a></h5>
+                            </div>
                         </div>
+                        <div class="contact_residence">
+                            <div class="contact_card">
+                                <i class="fa-solid fa-location-dot"></i>
+                                    <h5 itemprop="address">Bengaluru</h5>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="contact_social">
                         <h3 class='contact_boxes_heading'>Find Me On</h3>
                         <div class="contact_boxes">
                             <a href="https://www.linkedin.com/in/sakshatrao/" class='contact_box_link' target="_blank" rel="noopener noreferrer" aria-label="Open Sakshat Rao on LinkedIn">
@@ -803,6 +810,7 @@
                                 </div>
                             </a>
                         </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -823,7 +831,7 @@
     </div>
 
     <!-- Importing Scripts -->
-    <script type='text/javascript' src="./scroll.js?v=20260602-poem-book-lines"></script>
+    <script type='text/javascript' src="./scroll.js?v=20261225-desktop-on-tablet"></script>
 
 </body>
 </html>

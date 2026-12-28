@@ -9,6 +9,7 @@
     };
     const returnSectionStorageKey = 'sakshatProfileReturnSection';
     let activeChapterFrame = null;
+    let chapterSwapTimer = null;
     let initialPositionHandled = false;
     let returnSectionLandingHandled = false;
     let resolvedReturnSectionHash = null;
@@ -53,6 +54,22 @@
             toggle.classList.toggle('active', isActive);
             toggle.setAttribute('aria-selected', String(isActive));
         });
+        updateTogglePill();
+    }
+
+    function updateTogglePill() {
+        const group = profiles ? profiles.querySelector('.profile_toggle_group') : null;
+        const active = group ? group.querySelector('.profile_toggle.active') : null;
+        if (!group || !active) {
+            return;
+        }
+
+        group.style.setProperty('--pill-x', `${active.offsetLeft}px`);
+        group.style.setProperty('--pill-w', `${active.offsetWidth}px`);
+
+        if (!group.classList.contains('pill-ready')) {
+            requestAnimationFrame(() => group.classList.add('pill-ready'));
+        }
     }
 
     function setActiveChapter(hash) {
@@ -113,6 +130,21 @@
         });
     }
 
+    function animateChapterSwap(profile) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        profiles.classList.remove('chapter-swap-from-left', 'chapter-swap-from-right');
+        void profiles.offsetWidth;
+        profiles.classList.add(profile === 'personal' ? 'chapter-swap-from-right' : 'chapter-swap-from-left');
+
+        clearTimeout(chapterSwapTimer);
+        chapterSwapTimer = setTimeout(() => {
+            profiles.classList.remove('chapter-swap-from-left', 'chapter-swap-from-right');
+        }, 900);
+    }
+
     function setProfile(profile, options = {}) {
         if (!profiles || (profile !== 'work' && profile !== 'personal')) {
             return;
@@ -123,6 +155,10 @@
         const localScroll = Math.max(0, window.scrollY - profileTop);
         profiles.dataset.activeProfile = profile;
         updateProfileButtons(profile);
+
+        if (currentProfile !== profile) {
+            animateChapterSwap(profile);
+        }
 
         const isSameProfileSmoothScroll = currentProfile === profile && Boolean(options.scrollToHash) && options.scrollBehavior !== 'auto';
         if (!isSameProfileSmoothScroll) {
@@ -501,7 +537,7 @@
         const iframeWidth = Math.round(iframeRect.width || Number(iframe.getAttribute('width')) || cardWidth);
         const mediaHeight = Math.round(cardWidth * 9 / 16);
         const iframeHeight = Math.round(iframeRect.height || Number(iframe.getAttribute('height')) || mediaHeight);
-        const isDesktop = window.matchMedia('(min-width: 769px)').matches;
+        const isDesktop = window.matchMedia('(min-width: 769px), (min-width: 600px) and (max-width: 768px) and (min-height: 500px)').matches;
 
         if (iframeHeight > mediaHeight * 1.25) {
             card.classList.add('is-video-cropped');
@@ -613,7 +649,7 @@
 
                 if (!card.classList.contains('is-playing')) {
                     card.setAttribute('role', 'button');
-                    card.setAttribute('tabindex', isVisible ? '0' : '-1');
+                    card.setAttribute('tabindex', isActive ? '0' : '-1');
                 }
             });
         }
@@ -628,13 +664,9 @@
 
         cards.forEach((card, index) => {
             function activateOrPlay() {
-                if (index !== activeIndex) {
-                    activeIndex = index;
-                    updateCarousel();
-                    return;
+                if (index === activeIndex) {
+                    playVideo(card);
                 }
-
-                playVideo(card);
             }
 
             card.addEventListener('click', activateOrPlay);
@@ -1095,14 +1127,105 @@
         }
     }
 
+    const pageBackdrop = document.querySelector('.page_backdrop');
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const backdropParallaxSpeed = 0.3;
+    let backdropTileHeight = 0;
+    let backdropFrame = null;
+
+    function measureBackdropTile() {
+        if (!pageBackdrop) {
+            return;
+        }
+
+        const ratio = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bg-tile-ratio')) || 0;
+        backdropTileHeight = pageBackdrop.getBoundingClientRect().width * ratio;
+    }
+
+    function updateBackdropParallax() {
+        backdropFrame = null;
+
+        if (!pageBackdrop) {
+            return;
+        }
+
+        const offset = reducedMotionQuery.matches || !backdropTileHeight
+            ? 0
+            : (window.scrollY * backdropParallaxSpeed) % backdropTileHeight;
+        pageBackdrop.style.transform = `translate3d(-50%, ${-offset.toFixed(1)}px, 0)`;
+    }
+
+    function scheduleBackdropParallax() {
+        if (backdropFrame === null) {
+            backdropFrame = requestAnimationFrame(updateBackdropParallax);
+        }
+    }
+
+    measureBackdropTile();
+    updateBackdropParallax();
+
+    const frontpage = document.getElementById('frontpage');
+    const frontpageContent = document.getElementById('frontpage_content');
+    let chromeRevealTimer = null;
+    let frontpageIntroFrame = null;
+
+    function updateFrontpageIntro() {
+        frontpageIntroFrame = null;
+
+        if (!profiles || !frontpage) {
+            return;
+        }
+
+        if (reducedMotionQuery.matches) {
+            profiles.classList.remove('chrome-pending', 'chrome-reveal');
+            return;
+        }
+
+        if (frontpageContent) {
+            const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, frontpage.offsetHeight)));
+            frontpageContent.style.opacity = progress ? (1 - progress).toFixed(3) : '';
+            frontpageContent.style.transform = progress
+                ? `translate3d(0, ${(progress * 70).toFixed(1)}px, 0) scale(${(1 - progress * 0.08).toFixed(3)})`
+                : '';
+        }
+
+        const docked = profiles.getBoundingClientRect().top <= 88;
+        const pending = profiles.classList.contains('chrome-pending');
+
+        if (!docked && !pending) {
+            clearTimeout(chromeRevealTimer);
+            profiles.classList.remove('chrome-reveal');
+            profiles.classList.add('chrome-pending');
+        } else if (docked && pending) {
+            profiles.classList.remove('chrome-pending');
+            profiles.classList.add('chrome-reveal');
+            chromeRevealTimer = setTimeout(() => profiles.classList.remove('chrome-reveal'), 800);
+        }
+    }
+
+    function scheduleFrontpageIntro() {
+        if (frontpageIntroFrame === null) {
+            frontpageIntroFrame = requestAnimationFrame(updateFrontpageIntro);
+        }
+    }
+
+    updateFrontpageIntro();
+
     window.addEventListener('resize', () => {
+        updateTogglePill();
         updateProfileHeight();
         updateActiveChapter();
+        measureBackdropTile();
+        scheduleBackdropParallax();
+        scheduleFrontpageIntro();
     });
+    window.addEventListener('scroll', scheduleFrontpageIntro, { passive: true });
     window.addEventListener('scroll', scheduleActiveChapterUpdate, { passive: true });
+    window.addEventListener('scroll', scheduleBackdropParallax, { passive: true });
     window.addEventListener('DOMContentLoaded', handleInitialPosition);
     window.addEventListener('load', () => {
         handleInitialPosition();
+        updateTogglePill();
         updateProfileHeight();
         updateActiveChapter();
     });
@@ -1110,4 +1233,8 @@
 
     setProfile(profileFromHash(initialSectionHash()));
     handleInitialPosition();
+
+    if (document.fonts) {
+        document.fonts.ready.then(updateTogglePill);
+    }
 })();
